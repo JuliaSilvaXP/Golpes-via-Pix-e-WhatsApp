@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golpes via Pix e WhatsApp | Segurança Digital 2025</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #000000;
+            line-height: 1.5;
+        }
+
+        /* Importação das fontes */
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+        
+        /* TT Ramillas - fonte para título (usando fallback) */
+        @font-face {
+            font-family: 'TT Ramillas';
+            src: local('TT Ramillas'), local('Times New Roman'), serif;
+            font-weight: bold;
+            font-style: normal;
+        }
+        
+        /* Cocomat Pro - para textos (usando fallback) */
+        @font-face {
+            font-family: 'Cocomat Pro';
+            src: local('Cocomat Pro'), local('Segoe UI'), local('Helvetica Neue'), sans-serif;
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        /* Cores personalizadas */
+        :root {
+            --branco: #ffffff;
+            --rosa-neon-acinzentado: #bcb0ba;
+            --carmim: #cb6175;
+            --carmim-pastel: #e88396;
+            --carmim-forte: #d41a3e;
+            --preto: #000000;
+            --sombra-flutuante: 0 20px 35px -12px rgba(0, 0, 0, 0.15), 0 1px 3px rgba(0, 0, 0, 0.05);
+            --sombra-flutuante-hover: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* TOPO COM BANNER + MENU LADO A LADO */
+        .top-bar {
+            display: flex;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, var(--rosa-neon-acinzentado) 0%, var(--carmim-pastel) 100%);
+            border-bottom: 4px solid var(--carmim-forte);
+        }
+
+        /* ÁREA DO BANNER (ESPAÇO RESERVADO) */
+        .banner-area {
+            flex: 2;
+            min-height: 370px;
+            background-image: url('banner.png');
+            background-blend-mode: overlay;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Instrução para colocar a imagem do banner */
+        .banner-placeholder {
+            text-align: center;
+        }
+
+        /* Para substituir por sua imagem, use: */
+        /* .banner-area {
+            background-image: url('sua-imagem-banner.jpg');
+            background-size: cover;
+            background-position: center;
+        } */
+
+        /* MENU HORIZONTAL AO LADO DO BANNER */
+        .menu-area {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 250px;
+        }
+
+        .nav-horizontal {
+            list-style: none;
+            padding: 1rem;
+            width: 100%;
+            background: var(--carmim);
+
+        }
+
+        .nav-horizontal li {
+            margin: 0.8rem 0;
+        }
+
+        .nav-horizontal li a {
+            font-family: 'Montserrat', sans-serif;
+            text-decoration: none;
+            color: var(--branco);
+            font-weight: 600;
+            font-size: 1rem;
+            display: block;
+            padding: 0.8rem 1rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            background:rgb(247, 115, 137);
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-horizontal li a:hover {
+            background: var(--carmim-forte);
+            transform: scale(1.03);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* CONTEÚDO PRINCIPAL */
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* TÍTULO PRINCIPAL */
+        .titulo-principal {
+            text-align: center;
+    
+        }
+
+        .titulo-principal h1 {
+            font-family: 'TT Ramillas', 'Times New Roman', serif;
+            font-size: 4rem;
+            color: var(--branco);
+            font-weight: 800;
+        }
+
+        .titulo-principal p {
+            font-family: 'TT Ramillas', 'Times New Roman', serif;
+            font-size: 3rem;
+            color: var(--carmim-pastel);
+            
+        }
+
+        /* CARDS COM SOMBRA FLUTUANTE */
+        .card {
+            background: var(--branco);
+            border-radius: 28px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: var(--sombra-flutuante);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--sombra-flutuante-hover);
+        }
+
+        /* Títulos das seções */
+        .card h2 {
+            font-family: 'TT Ramillas', 'Times New Roman', serif;
+            font-size: 2rem;
+            margin-bottom: 1.2rem;
+            color: var(--carmim-forte);
+            font-weight: 700;
+            border-left: 4px solid var(--carmim-pastel);
+            padding-left: 1rem;
+        }
+
+        .card h3 {
+            font-family: 'TT Ramillas', 'Times New Roman', serif;
+            font-size: 1.4rem;
+            color: var(--carmim);
+            margin: 1rem 0 0.8rem 0;
+        }
+
+        .card p, .card li {
+            font-family: 'Cocomat Pro', 'Segoe UI', sans-serif;
+            font-size: 1rem;
+            color: #2c2c2c;
+        }
+
+        /* Como funciona - passos */
+        .step {
+            margin-bottom: 1.8rem;
+            padding: 0.8rem;
+            border-radius: 16px;
+            transition: transform 0.2s;
+        }
+
+        .step:hover {
+            transform: scale(1.01);
+        }
+
+        .step strong {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            color: var(--carmim-forte);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Notícia real destacada */
+        .noticia-destaque {
+            background: #fef7f8;
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            transition: all 0.2s;
+        }
+
+        .noticia-destaque:hover {
+            transform: scale(1.01);
+        }
+
+        .badge-noticia {
+            background: var(--carmim-forte);
+            color: white;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        /* Lista de proteção */
+        .protect-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .protect-list li {
+            background: #fafafa;
+            margin: 1rem 0;
+            padding: 1.2rem 1.5rem;
+            border-radius: 20px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        .protect-list li:hover {
+            transform: scale(1.01);
+            background: #fff5f7;
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+        }
+
+        .protect-list li strong {
+            color: var(--carmim-forte);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* Fontes */
+        .fontes-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .fonte-item {
+            flex: 1;
+            min-width: 200px;
+            background: #f9f9f9;
+            padding: 1.2rem;
+            border-radius: 20px;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .fonte-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .fonte-item strong {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--carmim-forte);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .fonte-item a {
+            color: var(--carmim);
+            text-decoration: none;
+            font-family: 'Cocomat Pro', sans-serif;
+            font-size: 0.85rem;
+            word-break: break-all;
+        }
+
+        .fonte-item a:hover {
+            text-decoration: underline;
+            color: var(--carmim-forte);
+        }
+
+        /* Rodapé */
+        footer {
+            background: var(--rosa-neon-acinzentado);
+            padding: 2rem;
+            text-align: center;
+            font-family: 'Cocomat Pro', sans-serif;
+            color: #2c2c2c;
+            border-top: 3px solid var(--carmim-forte);
+            margin-top: 2rem;
+        }
+
+        footer p {
+            margin: 0.3rem 0;
+        }
+
+        /* Scroll suave */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 100px;
+        }
+
+        /* Responsivo */
+        @media (max-width: 900px) {
+            .top-bar {
+                flex-direction: column;
+            }
+            
+            .banner-area {
+                min-height: 250px;
+            }
+            
+            .menu-area {
+                width: 100%;
+            }
+            
+            .nav-horizontal {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.8rem;
+            }
+            
+            .nav-horizontal li {
+                margin: 0;
+                width: auto;
+            }
+            
+            .nav-horizontal li a {
+                padding: 0.5rem 1rem;
+                font-size: 0.85rem;
+                white-space: nowrap;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 0 1rem;
+            }
+            
+            .card {
+                padding: 1.2rem;
+            }
+            
+            .card h2 {
+                font-size: 1.6rem;
+            }
+            
+            .titulo-principal h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-horizontal {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .nav-horizontal li a {
+                white-space: normal;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- TOPO: BANNER + MENU LADO A LADO -->
+    <div class="top-bar">
+        <!-- ESPAÇO PARA SUA IMAGEM DE BANNER -->
+        <div class="banner-area" id="banner">
+            <div class="banner-placeholder">
+
+                <div class="titulo-principal">
+                    <h1>Golpes via Pix e WhatsApp</h1>
+                     <p>Os golpes financeiros mais comuns <br>no Brasil em 2025</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MENU HORIZONTAL (AO LADO DO BANNER) -->
+        <div class="menu-area">
+            <ul class="nav-horizontal">
+                <li><a href="#oque">O que é?</a></li>
+                <li><a href="#como-funciona">Como funciona?</a></li>
+                <li><a href="#noticia">Exemplo/notícia real</a></li>
+                <li><a href="#protecao">Como se proteger?</a></li>
+                <li><a href="#fontes">Fontes consultadas</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <br>
+    <div class="content">
+        
+        
+        <section id="oque">
+            <div class="card">
+                <h2>O que é?</h2>
+                <p>Os <strong>golpes via Pix e WhatsApp</strong> são fraudes digitais onde criminosos se aproveitam da rapidez das transferências instantâneas e da confiança nas mensagens para enganar vítimas. Os golpistas se passam por conhecidos, empresas ou pessoas em situação de emergência, criando histórias convincentes para que a vítima realize transferências de dinheiro via Pix. Esses golpes combinam engenharia social (manipulação psicológica) com tecnologia, explorando a urgência e o medo para fazer com que as pessoas ajam sem pensar.</p>
+                <p style="margin-top: 1rem; background: #f0f0f0; padding: 0.8rem; border-radius: 16px; font-weight: 500;">📊 Segundo a Febraban, mais de 3,5 milhões de tentativas de golpe digital foram registradas no Brasil em 2024.</p>
+            </div>
+        </section>
+
+        
+        <section id="como-funciona">
+            <div class="card">
+                <h2>Como funciona?</h2>
+                <div class="step">
+                    <strong>1. Clonagem ou invasão do WhatsApp</strong>
+                    <p>O golpista obtém acesso à conta de WhatsApp de alguém, geralmente através de códigos de verificação obtidos por engano da vítima ou por phishing. Com isso, ele tem acesso a todos os contatos e conversas da pessoa.</p>
+                </div>
+                <div class="step">
+                    <strong>2. Criação da história convincente</strong>
+                    <p>O criminoso envia mensagens para os contatos da vítima se passando por ela, criando situações de urgência como: "Preciso fazer um Pix urgente, mas meu banco está bloqueado", "Estou com um problema e preciso de ajuda financeira agora" ou até mesmo se passando por empresas oferecendo promoções falsas.</p>
+                </div>
+                <div class="step">
+                    <strong>3. Solicitação do Pix</strong>
+                    <p>O golpista envia uma chave Pix (geralmente CPF, telefone ou chave aleatória) e solicita a transferência imediata de valores. Ele pressiona a vítima com urgência para que ela não tenha tempo de pensar ou confirmar a veracidade da situação por outros meios.</p>
+                </div>
+                <div class="step">
+                    <strong>4. Consumação do golpe</strong>
+                    <p>Após receber o Pix, o golpista desaparece imediatamente. Como a transferência via Pix é instantânea e irreversível, a vítima só percebe o golpe depois que o dinheiro já foi transferido, muitas vezes quando consegue contato direto com a pessoa verdadeira.</p>
+                </div>
+            </div>
+        </section>
+
+       
+        <section id="noticia">
+            <div class="card">
+                <h2>Exemplo/notícia real</h2>
+                <div class="noticia-destaque">
+                    <span class="badge-noticia">🇧🇷 Caso real - São Paulo, 2024</span>
+                    <h3>Golpe do "Filho em Apuros"</h3>
+                    <p>Em setembro de 2024, a aposentada Maria Silva, de 68 anos, moradora de São Paulo, perdeu R$ 15.000 em um golpe via WhatsApp. Ela recebeu mensagens de um número desconhecido dizendo que era seu filho, que havia perdido o celular e estava usando um número temporário.</p>
+                    <p>O golpista disse que estava em uma emergência médica e precisava fazer um Pix urgente para pagar o hospital, mas seu banco estava bloqueado. Maria, desesperada para ajudar o filho, fez três transferências via Pix totalizando R$ 15.000 para diferentes chaves enviadas pelo criminoso.</p>
+                    <p>Apenas uma hora depois, quando seu filho verdadeiro ligou do próprio número habitual, Maria descobriu que havia sido vítima de um golpe. O caso foi registrado na Polícia Civil de São Paulo e faz parte das <strong>mais de 3,5 milhões de tentativas de golpe digital</strong> registradas no Brasil em 2024, segundo a Federação Brasileira de Bancos (Febraban).</p>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="protecao">
+            <div class="card">
+                <h2>Como se proteger?</h2>
+                <ul class="protect-list">
+                    <li><strong>Sempre confirme por outro meio de comunicação</strong><br>Se receber uma solicitação de Pix via WhatsApp, mesmo que pareça ser de alguém conhecido, ligue para a pessoa no número que você já tem salvo. Nunca confie apenas na mensagem recebida, especialmente se houver urgência envolvida.</li>
+                    <li><strong>Ative a verificação em duas etapas no WhatsApp</strong><br>Configure um PIN de segurança de 6 dígitos nas configurações do WhatsApp. Isso dificulta muito a clonagem da sua conta, pois o golpista precisaria também desse código para acessar seu WhatsApp em outro dispositivo.</li>
+                    <li><strong>Nunca compartilhe códigos de verificação</strong><br>Se alguém pedir o código que você recebeu por SMS, mesmo que se identifique como banco, empresa ou conhecido, não forneça. Esses códigos são a porta de entrada para golpistas clonarem seu WhatsApp ou acessarem suas contas bancárias.</li>
+                    <li><strong>Desconfie de urgências e promoções "boas demais"</strong><br>Golpistas sempre criam situações de pressão e urgência para que você não tenha tempo de pensar. Promoções muito vantajosas ou emergências inesperadas são sinais de alerta. Respire, pense e verifique antes de fazer qualquer transferência.</li>
+                    <li><strong>Verifique os dados do destinatário antes de confirmar o Pix</strong><br>Antes de finalizar qualquer Pix, verifique com atenção o nome completo que aparece na tela de confirmação. Se o nome não coincidir com a pessoa ou empresa que você espera, cancele a transação imediatamente e investigue melhor.</li>
+                </ul>
+            </div>
+        </section>
+
+       
+        <section id="fontes">
+            <div class="card">
+                <h2>Fontes consultadas</h2>
+                <div class="fontes-grid">
+                    <div class="fonte-item">
+                        <strong>Federação Brasileira de Bancos (Febraban)</strong>
+                        <p>Pesquisa sobre Segurança Digital e Golpes Financeiros - 2024</p>
+                        <a href="https://portal.febraban.org.br/" target="_blank">https://portal.febraban.org.br/</a>
+                    </div>
+                    <div class="fonte-item">
+                        <strong>Banco Central do Brasil</strong>
+                        <p>Guia de Segurança do Pix e Prevenção de Fraudes</p>
+                        <a href="https://www.bcb.gov.br/" target="_blank">https://www.bcb.gov.br/</a>
+                    </div>
+                    <div class="fonte-item">
+                        <strong>Polícia Civil de São Paulo</strong>
+                        <p>Relatório sobre golpes digitais e orientações de segurança - 2024</p>
+                        <a href="https://www.ssp.sp.gov.br/" target="_blank">https://www.ssp.sp.gov.br/</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+   
+    <footer>
+        <p>Trabalho informativo sobre segurança digital • 2025<br></p>
+        <p>Mantenha-se sempre alerta e proteja suas informações pessoais.</p>
+    </footer>
+    
+    </script>
+</body>
+</html>
